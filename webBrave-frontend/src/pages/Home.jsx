@@ -1,27 +1,36 @@
-import Hero from "../components/section/Hero/Hero";
-import Services from "../components/section/Services/Services";
-import Technologies from "../components/section/Technologies/Technologies";
-import Process from "../components/section/Process/Process";
-import Portfolio from "../components/section/Portfolio/Portfolio";
-import WhyChooseUs from "../components/section/WhyChooseUs/WhyChooseUs";
-import Testimonials from "../components/section/Testimonials/Testimonials";
-import CTA from "../components/section/CTA/CTA";
-import Contact from "../components/section/Contact/Contact";
+import TopUtilityBar from "../components/layout/TopUtilityBar";
+import Navbar from "../components/layout/Navbar";
+import Footer from "../components/layout/Footer";
+import FloatingActions from "../components/layout/FloatingActions";
 
-const Home = () => {
+import HeroSection from "../components/sections/home/HeroSection";
+import KeywordMarquee from "../components/sections/home/KeywordMarquee";
+import SolveForYouTabs from "../components/sections/home/SolveForYouTabs";
+import ServicesCarousel from "../components/sections/home/ServicesCarousel";
+import HowWeWork from "../components/sections/home/HowWeWork";
+import FeaturedProjects from "../components/sections/home/FeaturedProjects";
+import AcademyHighlight from "../components/sections/home/AcademyHighlight";
+import FAQAccordion from "../components/common/FAQAccordion";
+import CTABanner from "../components/common/CTABanner";
+
+export default function Home() {
   return (
     <>
-      <Hero />
-      <Services />
-      <Technologies />
-      <Process />
-      <Portfolio />
-      <WhyChooseUs />
-      <Testimonials />
-      <CTA />
-      <Contact />
+      <TopUtilityBar />
+      <Navbar />
+      <main>
+        <HeroSection />
+        <KeywordMarquee />
+        <SolveForYouTabs />
+        <ServicesCarousel />
+        <HowWeWork />
+        <FeaturedProjects />
+        <AcademyHighlight />
+        <FAQAccordion />
+        <CTABanner />
+      </main>
+      <Footer />
+      <FloatingActions />
     </>
   );
-};
-
-export default Home;
+}

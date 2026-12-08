@@ -1,167 +1,31 @@
-import { NavLink } from "react-router-dom";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaGithub,
-  FaPaperPlane,
-} from "react-icons/fa";
-import logo from "../../assets/logo/logo-dark.png";
+import { Link } from "react-router-dom";
 
-const Footer = () => {
+const quickLinks = [
+  ["Home", "/"], ["About Us", "/about"], ["Services", "/services"], ["Courses", "/courses"], ["Contact Us", "/contact"]
+];
+const serviceLinks = ["Custom Web Dev", "E-Commerce Systems", "UI/UX Design Systems", "Web App Architecture", "Maintenance & Support"];
+
+export default function Footer() {
   return (
-    <footer className="relative bg-[#070B16] border-t border-white/10 text-gray-300 pt-16 pb-8 overflow-hidden">
-      {/* Background Decorative Ambient Light */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-amber-500/5 rounded-full blur-[120px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-10 pb-12">
-
-          {/* Logo & About Section */}
-          <div className="lg:col-span-2 space-y-5">
-            <NavLink to="/" className="inline-block group">
-              <img
-                src={logo}
-                alt="WebBrave Solutions"
-                className="h-30 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_0_12px_rgba(245,158,11,0.25)]"
-              />
-            </NavLink>
-
-            <p className="text-gray-400 text-sm leading-relaxed max-w-sm">
-              We build high-performance MERN Stack applications, modern business websites,
-              dashboards, and scalable digital solutions for ambitious startups and businesses.
-            </p>
-
-            {/* Social Links */}
-            <div className="flex items-center gap-3 pt-2">
-              {[
-                { icon: <FaFacebookF />, href: "#" },
-                { icon: <FaInstagram />, href: "#" },
-                { icon: <FaLinkedinIn />, href: "#" },
-                { icon: <FaGithub />, href: "#" },
-              ].map((social, index) => (
-                <a
-                  key={index}
-                  href={social.href}
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-black hover:bg-gradient-to-r hover:from-amber-400 hover:to-yellow-500 hover:border-amber-400 hover:shadow-[0_0_15px_rgba(245,158,11,0.4)] hover:-translate-y-1 transition-all duration-300"
-                >
-                  {social.icon}
-                </a>
-              ))}
+    <footer className="border-t border-white/10 bg-[#171542] text-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-16 md:px-12 lg:px-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-4 lg:col-span-2">
+            <Link to="/" className="block font-heading text-2xl font-extrabold tracking-tight">WebBrave Solutions<span className="text-[#FFD9E3]">.</span></Link>
+            <p className="max-w-sm text-sm leading-6 text-[#E2DFFF]/80">Engineering modern digital dominance. We build high-throughput digital platforms and cultivate the next generation of full-stack engineers.</p>
+            <div className="flex items-center gap-2 pt-2">
+              {["X", "in", "⌘", "◎", "▶"].map((social) => <a key={social} href="#" aria-label={`WebBrave social ${social}`} className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-sm font-bold transition hover:bg-white/20">{social}</a>)}
             </div>
           </div>
-
-          {/* Services Links */}
-          <div>
-            <h3 className="text-white font-semibold text-base tracking-wider uppercase mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Services
-            </h3>
-
-            <ul className="space-y-3 text-sm">
-              {[
-                { name: "MERN Development", path: "/services" },
-                { name: "Web Development", path: "/services" },
-                { name: "UI/UX Design", path: "/services" },
-                { name: "Landing Pages", path: "/services" },
-                { name: "SEO Optimization", path: "/services" },
-              ].map((link, idx) => (
-                <li key={idx}>
-                  <NavLink
-                    to={link.path}
-                    className="text-gray-400 hover:text-amber-400 transition-colors duration-200 flex items-center gap-1 group"
-                  >
-                    <span className="opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200 text-amber-400">
-                      ›
-                    </span>
-                    {link.name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-white font-semibold text-base tracking-wider uppercase mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Quick Links
-            </h3>
-
-            <ul className="space-y-3 text-sm">
-              {[
-                { name: "About Us", path: "/about" },
-                { name: "Portfolio", path: "/portfolio" },
-                { name: "Technologies", path: "/technologies" },
-                { name: "Our Process", path: "/process" },
-                { name: "Contact", path: "/contact" },
-              ].map((link, idx) => (
-                <li key={idx}>
-                  <NavLink
-                    to={link.path}
-                    className="text-gray-400 hover:text-amber-400 transition-colors duration-200 flex items-center gap-1 group"
-                  >
-                    <span className="opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200 text-amber-400">
-                      ›
-                    </span>
-                    {link.name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Newsletter Section */}
-          <div className="space-y-4">
-            <h3 className="text-white font-semibold text-base tracking-wider uppercase mb-5 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Newsletter
-            </h3>
-
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Subscribe to get tech insights and updates directly to your inbox.
-            </p>
-
-            <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
-              <div className="relative flex items-center">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 outline-none focus:border-amber-400/50 focus:ring-1 focus:ring-amber-400/50 transition-all"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  className="absolute right-1.5 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-black p-2.5 rounded-lg font-semibold shadow-md shadow-amber-500/20 active:scale-95 transition-all"
-                >
-                  <FaPaperPlane className="text-xs" />
-                </button>
-              </div>
-            </form>
-          </div>
-
+          <div><h3 className="mb-4 font-heading font-semibold">Quick Links</h3><ul className="space-y-3 text-sm text-[#E2DFFF]/80">{quickLinks.map(([label, to]) => <li key={to}><Link className="transition hover:text-white" to={to}>{label}</Link></li>)}</ul></div>
+          <div><h3 className="mb-4 font-heading font-semibold">Services</h3><ul className="space-y-3 text-sm text-[#E2DFFF]/80">{serviceLinks.map((label) => <li key={label}><Link className="transition hover:text-white" to="/services">{label}</Link></li>)}</ul></div>
+          <div><h3 className="mb-4 font-heading font-semibold">Contact</h3><ul className="space-y-4 text-sm text-[#E2DFFF]/80"><li>⌖ <span className="ml-1">100 Innovation Way, Suite 400<br />Boston, MA 02110</span></li><li>☎ <a className="ml-1 hover:text-white" href="tel:+15558327283">+1 (555) 832-7283</a></li><li>✉ <a className="ml-1 hover:text-white" href="mailto:hello@webbrave.studio">hello@webbrave.studio</a></li></ul></div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10 mt-6 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
-          <p>© {new Date().getFullYear()} WebBrave Solutions. All Rights Reserved.</p>
-
-          <div className="flex gap-6">
-            <NavLink to="/privacy" className="hover:text-amber-400 transition-colors">
-              Privacy Policy
-            </NavLink>
-            <NavLink to="/terms" className="hover:text-amber-400 transition-colors">
-              Terms of Service
-            </NavLink>
-            <NavLink to="/sitemap" className="hover:text-amber-400 transition-colors">
-              Sitemap
-            </NavLink>
-          </div>
+        <div className="flex flex-col justify-between gap-4 border-t border-white/15 pt-8 text-xs text-[#E2DFFF]/70 md:flex-row md:items-center">
+          <div className="flex flex-wrap gap-x-5 gap-y-2"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><Link to="/courses">Academy Curriculum</Link><a href="#">Client Portal</a><a href="#">Careers</a><a href="#">System Status</a></div>
+          <p>© {new Date().getFullYear()} WebBrave Solutions & Academy. All rights reserved.</p>
         </div>
-
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

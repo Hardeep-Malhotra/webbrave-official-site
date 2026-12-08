@@ -1,212 +1,51 @@
-// import { useState } from "react";
-// import { NavLink } from "react-router-dom";
-// import { FaBars, FaTimes } from "react-icons/fa";
-// import logo from "../../assets/logo/logo-dark.png";
-// import { navLinks } from "../../data/navLinks";
-
-// const Navbar = () => {
-//   const [isOpen, setIsOpen] = useState(false);
-
-
-//   return (
-//     <header className="fixed top-0 left-0 w-full z-50 bg-[#070B16]/90 backdrop-blur-lg border-b border-yellow-500/20">
-//       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-//         <div className="flex items-center justify-between h-20">
-//           {/* Logo */}
-//           <NavLink to="/" className="flex items-center">
-//             <img
-//               src={logo}
-//               alt="WebBrave"
-//               className="h-40 w-auto"
-//             />
-//           </NavLink>
-
-//           {/* Desktop Menu */}
-//           <nav className="hidden lg:flex items-center gap-8">
-//             {navLinks.map((item) => (
-//               <NavLink
-//                 key={item.id}
-//                 to={item.path}
-//                 className={({ isActive }) =>
-//                   `transition duration-300 text-sm font-medium ${isActive
-//                     ? "text-yellow-400"
-//                     : "text-gray-200 hover:text-yellow-400"
-//                   }`
-//                 }
-//               >
-//                 {item.title}
-//               </NavLink>
-//             ))}
-//           </nav>
-
-//           {/* CTA Button */}
-//           <NavLink
-//             to="/contact"
-//             className="hidden lg:block bg-yellow-500 hover:bg-yellow-400 text-black font-semibold px-6 py-3 rounded-full transition-all duration-300"
-//           >
-//             Start Your Project →
-//           </NavLink>
-
-//           {/* Mobile Button */}
-//           <button
-//             className="lg:hidden text-yellow-400 text-2xl"
-//             onClick={() => setIsOpen(!isOpen)}
-//           >
-//             {isOpen ? <FaTimes /> : <FaBars />}
-//           </button>
-//         </div>
-
-//         {/* Mobile Menu */}
-//         {isOpen && (
-//           <div className="lg:hidden pb-5">
-//             <div className="flex flex-col gap-5">
-//               {navLinks.map((item) => (
-//                 <NavLink
-//                   key={item.id}
-//                   to={item.path}
-//                   onClick={() => setIsOpen(false)}
-//                   className={({ isActive }) =>
-//                     `transition ${isActive
-//                       ? "text-yellow-400"
-//                       : "text-white hover:text-yellow-400"
-//                     }`
-//                   }
-//                 >
-//                   {item.title}
-//                 </NavLink>
-//               ))}
-//               <button className="bg-yellow-500 text-black py-3 rounded-full font-semibold">
-//                 Start Your Project →
-//               </button>
-//             </div>
-//           </div>
-//         )}
-//       </div>
-//     </header>
-//   );
-// };
-
-// export default Navbar;
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { FaBars, FaTimes } from "react-icons/fa";
-import logo from "../../assets/logo/logo-dark.png";
-import { navLinks } from "../../data/navLinks";
+import { Link, NavLink } from "react-router-dom";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const links = [
+  { label: "Home", to: "/" },
+  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Courses", to: "/courses" },
+  { label: "Contact Us", to: "/contact" },
+];
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const linkClass = ({ isActive }) =>
+    `text-sm font-semibold transition-colors ${
+      isActive ? "text-[#710FE5]" : "text-[#494455] hover:text-[#710FE5]"
+    }`;
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 py-4 px-4 sm:px-8">
-      {/* Same Box Container & Width intact */}
-      <div className="max-w-7xl mx-auto bg-[#070B16]/85 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl shadow-black/80 transition-all duration-300">
-        <div className="flex items-center justify-between h-20 px-6 lg:px-8">
-          
-          {/* Logo - Scale Up & Glow Animation */}
-          <NavLink to="/" className="flex items-center gap-3 group py-1 overflow-hidden">
-            <img
-              src={logo}
-              alt="WebBrave Solutions"
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain transition-all duration-500 group-hover:scale-110 filter drop-shadow-[0_0_15px_rgba(245,158,11,0.35)]"
-            />
-          </NavLink>
+    <nav className="sticky top-3 z-40 mx-auto flex w-[calc(100%-2rem)] max-w-6xl items-center justify-between rounded-full border border-[#CAC3D8]/50 bg-white/85 px-5 py-3 shadow-[0_10px_30px_-5px_rgba(20,18,63,0.08)] backdrop-blur-xl sm:px-6">
+      <Link to="/" className="group flex items-center gap-2" onClick={() => setMenuOpen(false)}>
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#14123F] via-[#5B21D9] to-[#FF3D9A] text-lg font-extrabold text-white shadow-sm">W</span>
+        <span className="font-heading text-xl font-bold tracking-tight text-[#171542]">WebBrave<span className="text-[#710FE5]">.</span></span>
+      </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8 bg-white/5 border border-white/10 px-6 py-2.5 rounded-full backdrop-blur-md">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.id}
-                to={item.path}
-                className={({ isActive }) =>
-                  `relative text-sm tracking-wide font-medium transition-all duration-300 py-1 group/link ${
-                    isActive
-                      ? "text-amber-400 font-semibold"
-                      : "text-gray-300 hover:text-amber-300"
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <span className="flex items-center gap-1.5">
-                    {item.title}
-                    
-                    {/* Active Route Glowing Bar */}
-                    {isActive ? (
-                      <span className="absolute -bottom-1 left-0 w-full h-[2.5px] bg-gradient-to-r from-amber-400 to-yellow-500 rounded-full shadow-[0_0_12px_#f59e0b] animate-pulse" />
-                    ) : (
-                      /* Hover Animated Underline */
-                      <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-amber-400/70 rounded-full transition-all duration-300 group-hover/link:w-full" />
-                    )}
-                  </span>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-
-          {/* Desktop CTA Button with Glowing Hover */}
-          <div className="hidden lg:flex items-center">
-            <NavLink
-              to="/contact"
-              className="group relative inline-flex items-center justify-center px-7 py-3 text-sm font-semibold text-black bg-gradient-to-r from-amber-400 to-yellow-500 rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:-translate-y-1 active:translate-y-0"
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                Start Your Project
-                <span className="text-base transition-transform duration-300 group-hover:translate-x-1.5">
-                  →
-                </span>
-              </span>
-              {/* Shine effect on hover */}
-              <span className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out" />
-            </NavLink>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <button
-            className="lg:hidden text-amber-400 text-2xl p-2.5 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 active:scale-90 transition-all focus:outline-none"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <FaTimes className="rotate-90 transition-transform duration-300" /> : <FaBars />}
-          </button>
-        </div>
-
-        {/* Mobile Dropdown Menu with CSS Transitions */}
-        <div
-          className={`lg:hidden border-t border-white/10 bg-[#070B16] rounded-b-2xl transition-all duration-300 ease-in-out overflow-hidden ${
-            isOpen ? "max-h-[500px] opacity-100 p-6" : "max-h-0 opacity-0 p-0"
-          }`}
-        >
-          <div className="flex flex-col gap-3">
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.id}
-                to={item.path}
-                onClick={() => setIsOpen(false)}
-                className={({ isActive }) =>
-                  `px-4 py-3 text-base font-medium rounded-xl transition-all duration-200 ${
-                    isActive
-                      ? "text-amber-400 bg-amber-400/10 font-semibold border border-amber-400/20 shadow-[0_0_15px_rgba(245,158,11,0.1)]"
-                      : "text-gray-300 hover:text-amber-300 hover:bg-white/5"
-                  }`
-                }
-              >
-                {item.title}
-              </NavLink>
-            ))}
-
-            <div className="pt-2">
-              <NavLink
-                to="/contact"
-                onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-semibold py-3.5 rounded-xl shadow-lg shadow-amber-500/20 active:scale-95 transition-all"
-              >
-                Start Your Project →
-              </NavLink>
-            </div>
-          </div>
-        </div>
+      <div className="hidden items-center gap-7 md:flex">
+        {links.map((link) => (
+          <NavLink key={link.to} to={link.to} end={link.to === "/"} className={linkClass}>{link.label}</NavLink>
+        ))}
       </div>
-    </header>
-  );
-};
 
-export default Navbar;
+      <a href="#contact" className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#8B3DFF] to-[#FF3D9A] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_4px_16px_rgba(139,61,255,0.25)] transition hover:scale-[1.02] hover:shadow-[0_8px_24px_rgba(139,61,255,0.35)] active:scale-95 sm:inline-flex">
+        Get Free Quote <span aria-hidden="true">→</span>
+      </a>
+
+      <button type="button" className="rounded-full border border-[#E8E5F5] px-3 py-2 text-sm font-semibold text-[#171542] md:hidden" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+        {menuOpen ? "Close" : "Menu"}
+      </button>
+
+      {menuOpen && (
+        <div className="absolute left-0 right-0 top-[calc(100%+0.65rem)] mx-1 flex flex-col gap-4 rounded-3xl border border-[#E8E5F5] bg-white p-5 shadow-xl md:hidden">
+          {links.map((link) => (
+            <NavLink key={link.to} to={link.to} end={link.to === "/"} className={linkClass} onClick={() => setMenuOpen(false)}>{link.label}</NavLink>
+          ))}
+          <a href="#contact" onClick={() => setMenuOpen(false)} className="rounded-full bg-gradient-to-r from-[#8B3DFF] to-[#FF3D9A] px-5 py-3 text-center text-sm font-semibold text-white">Get Free Quote →</a>
+        </div>
+      )}
+    </nav>
+  );
+}
