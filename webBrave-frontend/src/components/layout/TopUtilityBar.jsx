@@ -1,5 +1,5 @@
-const phone = "+1 (555) 832-7283";
-const email = "hello@webbrave.studio";
+const phone = "8950516966";
+const email = "webbravesolutions.in@gmail.com";
 
 export default function TopUtilityBar() {
   return (
